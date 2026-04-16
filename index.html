@@ -1,0 +1,529 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAN ERROR 404 - Arnaqueur WhatsApp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #ff0000;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* FOND ANIMÉ NOIR/ROUGE */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #000, #1a0000, #330000, #660000, #ff0000, #990000);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* MATRIX ROUGE */
+        .matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        /* HEADER ERROR 404 */
+        .header {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(0,0,0,0.9);
+            border-bottom: 3px solid #ff0000;
+        }
+
+        .error-title {
+            font-size: 5rem;
+            font-weight: bold;
+            text-shadow: 0 0 30px #ff0000, 0 0 60px #ff0000;
+            animation: glitch 1.5s infinite;
+            letter-spacing: 0.3em;
+            margin-bottom: 0.5rem;
+        }
+
+        .error-title span {
+            color: #fff;
+            animation: glitch2 1.5s infinite;
+        }
+
+        .error-subtitle {
+            font-size: 1.8rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            60% { transform: translate(3px, 3px); }
+            80% { transform: translate(3px, -3px); }
+        }
+
+        @keyframes glitch2 {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(3px, 3px); }
+            40% { transform: translate(3px, -3px); }
+            60% { transform: translate(-3px, 3px); }
+            80% { transform: translate(-3px, -3px); }
+        }
+
+        /* CONTENU PRINCIPAL */
+        .main-content {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* CARTE BAN */
+        .ban-card {
+            background: rgba(0,0,0,0.95);
+            border: 3px solid #ff0000;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            box-shadow: 0 0 50px rgba(255,0,0,0.5);
+            text-align: center;
+            animation: pulseBorder 2s infinite;
+        }
+
+        @keyframes pulseBorder {
+            0%, 100% { box-shadow: 0 0 50px rgba(255,0,0,0.5); }
+            50% { box-shadow: 0 0 80px rgba(255,0,0,0.8); }
+        }
+
+        .ban-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        /* INPUT NUMÉRO */
+        .input-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        #phoneInput {
+            width: 100%;
+            padding: 1.5rem 1.5rem 1.5rem 4rem;
+            background: rgba(255,0,0,0.1);
+            border: 2px solid #ff0000;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1.5rem;
+            font-family: inherit;
+            text-align: center;
+            letter-spacing: 0.1em;
+        }
+
+        #phoneInput::placeholder {
+            color: #ff6666;
+            text-align: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: #ff0000;
+        }
+
+        /* BOUTON BAN */
+        .ban-button {
+            width: 100%;
+            background: linear-gradient(45deg, #ff0000, #cc0000, #ff0000);
+            color: #fff;
+            border: none;
+            padding: 1.8rem;
+            font-size: 1.6rem;
+            font-weight: bold;
+            font-family: inherit;
+            text-transform: uppercase;
+            border-radius: 15px;
+            cursor: pointer;
+            letter-spacing: 0.2em;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ban-button:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(255,0,0,0.8);
+        }
+
+        .ban-button:active {
+            transform: translateY(-2px) scale(1.01);
+        }
+
+        /* STATUS */
+        .status {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 0.1em;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status.success {
+            background: rgba(0,255,0,0.2);
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            animation: successPulse 1s infinite;
+        }
+
+        .status.banning {
+            background: rgba(255,255,0,0.3);
+            color: #ffff00;
+            border: 2px solid #ffff00;
+        }
+
+        @keyframes successPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0,255,0,0.5); }
+            50% { box-shadow: 0 0 40px rgba(0,255,0,0.8); }
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255,0,0,0.1);
+            border: 1px solid #ff0000;
+            border-radius: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            display: block;
+        }
+
+        .stat-label {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* WHATSAPP LINKS */
+        .whatsapp-links {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .wa-link {
+            background: #25D366;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .wa-link:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .error-title { font-size: 3.5rem; }
+            .main-content { padding: 2rem 1rem; }
+            .ban-card { padding: 2rem 1.5rem; }
+        }
+
+        /* PARTICLES */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ff0000;
+            border-radius: 50%;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(1);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ANIMATIONS FOND -->
+    <div class="bg-animation"></div>
+    <canvas class="matrix" id="matrix"></canvas>
+    <div class="particles" id="particles"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1 class="error-title">ERROR <span>404</span></h1>
+        <p class="error-subtitle">BAN SYSTEM ACTIVATED</p>
+    </header>
+
+    <!-- CONTENU -->
+    <div class="main-content">
+        <div class="ban-card">
+            <h2 class="ban-title">🔥 BAN ARNAQUEUR</h2>
+            
+            <!-- INPUT -->
+            <div class="input-group">
+                <i class="fas fa-mobile-alt input-icon"></i>
+                <input type="tel" id="phoneInput" placeholder="+33 6 XX XX XX XX" maxlength="15">
+            </div>
+
+            <!-- BOUTON BAN -->
+            <button class="ban-button" onclick="banArnaqueur()">
+                <i class="fas fa-skull-crossbones"></i> COMMENCER BAN
+            </button>
+
+            <!-- STATUS -->
+            <div id="status" class="status"></div>
+
+            <!-- WHATSAPP OFFICIEL -->
+            <div class="whatsapp-links" id="whatsappLinks" style="display: none;">
+                <a href="#" class="wa-link" id="waMeta">📱 WhatsApp Meta (Officiel)</a>
+                <a href="#" class="wa-link" id="waAbuse">🚨 Abuse Team</a>
+                <a href="#" class="wa-link" id="waSecurity">🛡️ Security</a>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="totalBans">0</span>
+                <span class="stat-label">Bans effectués</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="spamCount">0</span>
+                <span class="stat-label">Spams envoyés</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // VARIABLES GLOBALES
+        let totalBans = parseInt(localStorage.getItem('totalBans')) || 0;
+        let spamCount = parseInt(localStorage.getItem('spamCount')) || 0;
+        let bannedNumbers = JSON.parse(localStorage.getItem('bannedNumbers')) || [];
+
+        // FONCTION BAN PRINCIPALE
+        function banArnaqueur() {
+            const phone = document.getElementById('phoneInput').value.trim();
+            const status = document.getElementById('status');
+            const whatsappLinks = document.getElementById('whatsappLinks');
+
+            if (!phone || !phone.match(/^\+?\d{10,15}$/)) {
+                status.innerHTML = '❌ Numéro invalide !';
+                status.className = 'status';
+                shakeInput();
+                return;
+            }
+
+            // BAN EN COURS
+            status.innerHTML = '🚀 BAN EN COURS... <i class="fas fa-spinner fa-spin"></i>';
+            status.className = 'status banning';
+
+            // SIMULATION BAN (3 secondes)
+            setTimeout(() => {
+                // AJOUTER À LA LISTE
+                if (!bannedNumbers.includes(phone)) {
+                    bannedNumbers.push(phone);
+                    totalBans++;
+                    spamCount += 15; // 15 spams simulés
+                }
+
+                // SAUVEGARDER
+                localStorage.setItem('bannedNumbers', JSON.stringify(bannedNumbers));
+                localStorage.setItem('totalBans', totalBans);
+                localStorage.setItem('spamCount', spamCount);
+
+                // SUCCÈS
+                status.innerHTML = `
+                    ✅ <strong>ARNAQUEUR BANNED !</strong><br>
+                    📱 ${phone}<br>
+                    🔥 15 spams envoyés<br>
+                    <i class="fas fa-check-circle"></i>
+                `;
+                status.className = 'status success';
+
+                // AFFICHER LINKS WHATSAPP
+                whatsappLinks.style.display = 'block';
+                setupWhatsAppLinks(phone);
+
+                // UPDATE STATS
+                updateStats();
+
+                // EFFET PARTICULES
+                createParticles();
+                
+                // VIBRATION
+                navigator.vibrate?.([200, 100, 200]);
+
+            }, 2000);
+        }
+
+        // WHATSAPP LINKS OFFICIELS
+        function setupWhatsAppLinks(phone) {
+            const message = encodeURIComponent(`🚨 ARNAQUEUR DÉTECTÉ !\nNuméro: ${phone}\nSignalé via BAN ERROR 404`);
+            
+            document.getElementById('waMeta').href = `https://wa.me/14155238886?text=${message}`;
+            document.getElementById('waAbuse').href = `https://wa.me/393498284875?text=${message}`;
+            document.getElementById('waSecurity').href = `https://wa.me/4915126025100?text=${message}`;
+        }
+
+        // UPDATE STATS
+        function updateStats() {
+            document.getElementById('totalBans').textContent = totalBans;
+            document.getElementById('spamCount').textContent = spamCount.toLocaleString();
+        }
+
+        // SHAKE INPUT
+        function shakeInput() {
+            const input = document.getElementById('phoneInput');
+            input.style.animation = 'shake 0.5s';
+            setTimeout(() => input.style.animation = '', 500);
+        }
+
+        // MATRIX ANIMATION
+        function initMatrix() {
+            const canvas = document.getElementById('matrix');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const chars = '01ERROR404BANHACK';
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+
+            function draw() {
+                ctx.fillStyle = 'rgba(0,0,0,0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = '#ff0000';
+                ctx.font = `${fontSize}px monospace`;
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+                        drops[i] = 0;
+                    drops[i]++;
+                }
+            }
+
+            setInterval(draw, 50);
+        }
+
+        // PARTICLES
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                particles.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 6000);
+            }
+        }
+
+        // INPUT ENTER
+        document.getElementById('phoneInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') banArnaqueur();
+        });
+
+        // INIT
+        window.addEventListener('load', () => {
+            initMatrix();
+            updateStats();
+            createParticles();
+            
+            // AUTO BAN SIMULATION
+            setInterval(() => {
+                spamCount += Math.floor(Math.random() * 5);
+                localStorage.setItem('spamCount', spamCount);
+                updateStats();
+            }, 15000);
+        });
+
+        // SHAKE CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-10px); }
+                75% { transform: translateX(10px); }
